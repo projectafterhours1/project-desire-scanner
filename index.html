@@ -2,275 +2,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project Desire | Entrance Scanner</title>
-  <script src="https://unpkg.com/html5-qrcode"></script>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 25px 18px;
-      background: #10090c;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-
-    .brand {
-      color: #ed4359;
-      font-size: 29px;
-      font-weight: 800;
-      letter-spacing: 4px;
-      margin-top: 25px;
-    }
-
-    .subtitle {
-      color: #c9aeb3;
-      letter-spacing: 3px;
-      font-size: 12px;
-    }
-
-    .panel {
-      max-width: 480px;
-      margin: 28px auto;
-      padding: 18px;
-      background: #201519;
-      border: 1px solid #503039;
-      border-radius: 16px;
-    }
-
-    #reader {
-      width: 100%;
-      overflow: hidden;
-      border-radius: 12px;
-      background: #fff;
-    }
-
-    button {
-      width: 100%;
-      padding: 16px;
-      margin-top: 12px;
-      border: 0;
-      border-radius: 9px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    #start {
-      background: #d9344c;
-      color: white;
-    }
-
-    #stop {
-      background: #49343a;
-      color: white;
-    }
-
-    #result {
-      margin-top: 20px;
-      padding: 22px 12px;
-      border-radius: 12px;
-      background: #30242a;
-      border: 2px solid #59444b;
-    }
-
-    #status {
-      font-size: 25px;
-      font-weight: bold;
-      margin: 5px;
-    }
-
-    #guest {
-      font-size: 19px;
-      margin: 12px 0;
-    }
-
-    #message {
-      color: #ddd;
-      font-size: 14px;
-    }
-
-    .valid { border-color: #24c879 !important; }
-    .invalid { border-color: #ed4359 !important; }
-    .used { border-color: #efa83b !important; }
-
-    .footer {
-      color: #806d73;
-      font-size: 11px;
-      margin-top: 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Desire | Entrance Scanner</title>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px 18px;background:#10090c;color:white;font-family:Arial,sans-serif;text-align:center}
+.brand{color:#ed4359;font-size:29px;font-weight:800;letter-spacing:4px;margin-top:25px}
+.subtitle{color:#c9aeb3;letter-spacing:3px;font-size:12px}
+.panel{max-width:480px;margin:28px auto;padding:20px;background:#201519;border:1px solid #503039;border-radius:16px}
+input{width:100%;padding:15px;margin:10px 0;background:#10090c;color:white;border:1px solid #69404a;border-radius:8px;font-size:17px;text-align:center}
+button{width:100%;padding:16px;margin-top:12px;border:0;border-radius:9px;font-size:15px;font-weight:bold}
+#start{background:#d9344c;color:white}
+#stop{background:#49343a;color:white}
+#reader{width:100%;overflow:hidden;border-radius:12px;background:white;margin-top:18px}
+#result{margin-top:20px;padding:22px 12px;border-radius:12px;background:#30242a;border:2px solid #59444b}
+#status{font-size:25px;font-weight:bold;margin:5px}
+#guest{font-size:19px;margin:12px 0}
+#message{color:#ddd;font-size:14px}
+.valid{border-color:#24c879!important}
+.invalid{border-color:#ed4359!important}
+.used{border-color:#efa83b!important}
+.footer{color:#806d73;font-size:11px;margin-top:30px}
+</style>
 </head>
-
 <body>
 
-  <div class="brand">PROJECT DESIRE</div>
-  <div class="subtitle">OFFICIAL ENTRY SCANNER</div>
+<div class="brand">PROJECT DESIRE</div>
+<div class="subtitle">OFFICIAL ENTRY SCANNER</div>
 
-  <div class="panel">
-    <p>SCAN GUEST TICKET</p>
+<div class="panel">
+  <p>STAFF ACCESS</p>
+  <input id="pin" type="password" inputmode="numeric"
+    maxlength="8" placeholder="Enter staff PIN">
 
-    <div id="reader"></div>
+  <p>SCAN GUEST TICKET</p>
+  <div id="reader"></div>
 
-    <button id="start" onclick="startScanner()">
-      START SCANNER
-    </button>
+  <button id="start" onclick="startScanner()">START SCANNER</button>
+  <button id="stop" onclick="stopScanner()">STOP SCANNER</button>
 
-    <button id="stop" onclick="stopScanner()">
-      STOP SCANNER
-    </button>
-
-    <div id="result">
-      <div id="status">READY</div>
-      <div id="guest">Waiting for QR ticket</div>
-      <div id="message">Position the ticket inside the camera frame.</div>
-    </div>
+  <div id="result">
+    <div id="status">READY</div>
+    <div id="guest">Waiting for QR ticket</div>
+    <div id="message">Enter your staff PIN to begin.</div>
   </div>
+</div>
 
-  <div class="footer">
-    PROJECT AFTERHOURS · GIVE IN TO THE NIGHT
-  </div>
+<div class="footer">PROJECT AFTERHOURS · GIVE IN TO THE NIGHT</div>
 
 <script>
-  // We will insert your Apps Script URL here later.
-  const API_URL = "PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE";
+// PASTE YOUR WEB APP URL BETWEEN THE QUOTES BELOW.
+const API_URL = "https://script.google.com/macros/s/AKfycbyhMGzTr5tNqH87100q2-xHsGyEpmyDSycvhRGgkbb9OPwCwIB2zwTqO0dcqvMeXn9v8A/exec";
 
-  let scanner = null;
-  let busy = false;
+let scanner = null;
+let busy = false;
 
-  function showResult(status, guest, message) {
-    const box = document.getElementById("result");
+function showResult(status,guest,message){
+  const box=document.getElementById("result");
+  box.className="";
+  document.getElementById("status").textContent=status;
+  document.getElementById("guest").textContent=guest||"";
+  document.getElementById("message").textContent=message||"";
+  if(status==="VALID")box.classList.add("valid");
+  else if(status==="ALREADY USED")box.classList.add("used");
+  else box.classList.add("invalid");
+}
 
-    box.className = "";
-    document.getElementById("status").textContent = status;
-    document.getElementById("guest").textContent = guest || "";
-    document.getElementById("message").textContent = message || "";
+function validateQR(token){
+  const pin=document.getElementById("pin").value.trim();
 
-    if (status === "VALID") box.classList.add("valid");
-    else if (status === "ALREADY USED") box.classList.add("used");
-    else box.classList.add("invalid");
+  if(!API_URL.startsWith("https://")){
+    showResult("ERROR","","Apps Script URL has not been configured.");
+    resumeScanner();
+    return;
   }
 
-  function validateQR(token) {
-    const callbackName =
-      "pdCallback_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+  const callbackName="pdCallback_"+Date.now()+"_"+Math.floor(Math.random()*100000);
+  let script;
+  let timeout;
 
-    let script;
-    let timeout;
-
-    window[callbackName] = function(data) {
-      cleanup();
-
-      showResult(
-        data.status || "ERROR",
-        data.name || data.ticketId || "",
-        data.message || "Validation completed."
-      );
-
-      setTimeout(resumeScanner, 3000);
-    };
-
-    function cleanup() {
-      clearTimeout(timeout);
-      if (script) script.remove();
-      delete window[callbackName];
-    }
-
-    script = document.createElement("script");
-
-    script.src =
-      API_URL +
-      "?action=validate" +
-      "&token=" + encodeURIComponent(token) +
-      "&callback=" + encodeURIComponent(callbackName);
-
-    script.onerror = function() {
-      cleanup();
-      showResult("ERROR", "", "Could not connect to ticket database.");
-      setTimeout(resumeScanner, 4000);
-    };
-
-    timeout = setTimeout(function() {
-      cleanup();
-      showResult("ERROR", "", "Database connection timed out.");
-      setTimeout(resumeScanner, 4000);
-    }, 15000);
-
-    document.body.appendChild(script);
+  function cleanup(){
+    clearTimeout(timeout);
+    if(script)script.remove();
+    delete window[callbackName];
   }
 
-  function onScanSuccess(decodedText) {
-    if (busy) return;
+  window[callbackName]=function(data){
+    cleanup();
+    showResult(data.status||"ERROR",data.name||data.ticketId||"",data.message||"Validation completed.");
+    setTimeout(resumeScanner,3000);
+  };
 
-    busy = true;
+  script=document.createElement("script");
+  const params=new URLSearchParams({
+    action:"validate",
+    token:token,
+    pin:pin,
+    callback:callbackName
+  });
 
-    if (scanner) scanner.pause(true);
+  script.src=API_URL+"?"+params.toString();
 
-    showResult("CHECKING", "", "Verifying ticket with database...");
+  script.onerror=function(){
+    cleanup();
+    showResult("ERROR","","Could not connect to ticket database.");
+    setTimeout(resumeScanner,4000);
+  };
 
-    validateQR(decodedText);
+  timeout=setTimeout(function(){
+    cleanup();
+    showResult("ERROR","","Database connection timed out.");
+    setTimeout(resumeScanner,4000);
+  },15000);
+
+  document.body.appendChild(script);
+}
+
+function onScanSuccess(decodedText){
+  if(busy)return;
+  busy=true;
+  if(scanner)scanner.pause(true);
+  showResult("CHECKING","","Verifying ticket...");
+  validateQR(decodedText);
+}
+
+function resumeScanner(){
+  busy=false;
+  if(scanner)scanner.resume();
+}
+
+async function startScanner(){
+  if(scanner)return;
+
+  if(!document.getElementById("pin").value.trim()){
+    showResult("ERROR","","Please enter your staff PIN first.");
+    return;
   }
 
-  function resumeScanner() {
-    busy = false;
-
-    if (scanner) {
-      scanner.resume();
-    }
+  if(typeof Html5Qrcode==="undefined"){
+    showResult("ERROR","","Scanner library failed to load. Check internet.");
+    return;
   }
 
-  async function startScanner() {
-    if (scanner) return;
-
-    if (typeof Html5Qrcode === "undefined") {
-      showResult("ERROR", "", "Scanner library could not load. Check internet.");
-      return;
-    }
-
-    try {
-      scanner = new Html5Qrcode("reader");
-
-      await scanner.start(
-        { facingMode: "environment" },
-        {
-          fps: 10,
-          qrbox: { width: 250, height: 250 }
-        },
-        onScanSuccess
-      );
-
-      showResult("READY", "", "Camera active. Scan a guest ticket.");
-
-    } catch (error) {
-      scanner = null;
-      showResult(
-        "CAMERA ERROR",
-        "",
-        error.message || "Unable to open camera. Check browser permissions."
-      );
-    }
+  try{
+    scanner=new Html5Qrcode("reader");
+    await scanner.start(
+      {facingMode:"environment"},
+      {fps:10,qrbox:{width:250,height:250}},
+      onScanSuccess
+    );
+    showResult("READY","","Camera active. Scan a guest ticket.");
+  }catch(error){
+    scanner=null;
+    showResult("CAMERA ERROR","",error.message||"Unable to open camera.");
   }
+}
 
-  async function stopScanner() {
-    if (!scanner) return;
-
-    try {
-      await scanner.stop();
-      scanner.clear();
-      scanner = null;
-      busy = false;
-
-      showResult("STOPPED", "", "Camera has been stopped.");
-
-    } catch (error) {
-      showResult("ERROR", "", "Unable to stop camera.");
-    }
+async function stopScanner(){
+  if(!scanner)return;
+  try{
+    await scanner.stop();
+    scanner.clear();
+    scanner=null;
+    busy=false;
+    showResult("STOPPED","","Camera stopped.");
+  }catch(error){
+    showResult("ERROR","","Unable to stop camera.");
   }
+}
 </script>
-
 </body>
 </html>
